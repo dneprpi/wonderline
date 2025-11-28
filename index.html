@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wonderline - Your Prayer Journey, Connected</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 8px;
+            border-radius: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .lang-btn {
+            padding: 8px 16px;
+            border: none;
+            background: transparent;
+            color: #6B46C1;
+            cursor: pointer;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover {
+            background: rgba(107, 70, 193, 0.1);
+        }
+
+        .lang-btn.active {
+            background: #6B46C1;
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #6B46C1 0%, #1E3A8A 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero .verse {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-top: 40px;
+            opacity: 0.9;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .dev-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 12px 24px;
+            border-radius: 30px;
+            margin-top: 30px;
+            font-size: 0.95rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: fadeInUp 1.4s ease-out;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: #1E3A8A;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #6B46C1;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Key Features List */
+        .key-features {
+            background: linear-gradient(135deg, #F3F4F6 0%, #E5E7EB 100%);
+            padding: 80px 20px;
+        }
+
+        .key-features-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .key-features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #1E3A8A;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #6B46C1;
+        }
+
+        .feature-item strong {
+            color: #6B46C1;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #6B46C1 0%, #1E3A8A 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .coming-soon {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: #1F2937;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer p {
+            opacity: 0.8;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+
+            .features h2,
+            .key-features h2,
+            .cta h2 {
+                font-size: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .language-switcher {
+                top: 10px;
+                right: 10px;
+                flex-wrap: wrap;
+            }
+
+            .lang-btn {
+                padding: 6px 12px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="es">ES</button>
+        <button class="lang-btn" data-lang="uk">UK</button>
+        <button class="lang-btn" data-lang="ru">RU</button>
+    </div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>🙏 Wonderline</h1>
+        <p class="tagline" data-i18n="tagline">Your Prayer Journey, Connected</p>
+        <div class="dev-badge" data-i18n="dev-badge">
+            🚧 Currently in Development - Coming Soon
+        </div>
+        <p class="verse" data-i18n="verse">"For where two or three gather in my name, there am I with them." - Matthew 18:20</p>
+    </section>
+
+    <!-- Main Features Section -->
+    <section class="features">
+        <h2 data-i18n="features-title">Document Your Prayer Journey</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🙏</div>
+                <h3 data-i18n="feature1-title">Prayer Diary</h3>
+                <p data-i18n="feature1-desc">Create and organize prayer requests, answers, and miracles. Track your spiritual journey with a beautiful timeline view, photos, and tags.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3 data-i18n="feature2-title">Community & Friends</h3>
+                <p data-i18n="feature2-desc">Connect with believers worldwide. Share prayer requests, see how God is working in others' lives, and support each other in prayer.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👨‍👩‍👧‍👦</div>
+                <h3 data-i18n="feature3-title">Prayer Groups</h3>
+                <p data-i18n="feature3-desc">Create or join prayer groups for your church, small group, or family. Share prayers, schedules, and pray together.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📖</div>
+                <h3 data-i18n="feature4-title">Daily Bible Promises</h3>
+                <p data-i18n="feature4-desc">Receive daily Bible promises for encouragement. Browse promises by category: Faith, Healing, Peace, Strength, and more.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h3 data-i18n="feature5-title">Prayer Schedules</h3>
+                <p data-i18n="feature5-desc">Set up prayer reminders and schedules. Create custom prayer lists and never forget to pray for what matters most.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3 data-i18n="feature6-title">Global Prayer Feed</h3>
+                <p data-i18n="feature6-desc">See prayers from around the world. Filter by location, type, or category. Join a global community of believers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features List -->
+    <section class="key-features">
+        <div class="key-features-content">
+            <h2 data-i18n="why-choose-title">Why Choose Wonderline?</h2>
+            <div class="features-list">
+                <div class="feature-item">
+                    <strong data-i18n="benefit1-title">Never Forget</strong>
+                    <span data-i18n="benefit1-desc">Document how God has answered your prayers and celebrate His faithfulness.</span>
+                </div>
+                <div class="feature-item">
+                    <strong data-i18n="benefit2-title">Stay Connected</strong>
+                    <span data-i18n="benefit2-desc">Pray with friends and see how God is working in their lives.</span>
+                </div>
+                <div class="feature-item">
+                    <strong data-i18n="benefit3-title">Get Encouraged</strong>
+                    <span data-i18n="benefit3-desc">Read daily promises and see miracles from around the world.</span>
+                </div>
+                <div class="feature-item">
+                    <strong data-i18n="benefit4-title">Stay Organized</strong>
+                    <span data-i18n="benefit4-desc">Manage prayer lists and schedules in one place.</span>
+                </div>
+                <div class="feature-item">
+                    <strong data-i18n="benefit5-title">Build Community</strong>
+                    <span data-i18n="benefit5-desc">Join groups and pray together with others.</span>
+                </div>
+                <div class="feature-item">
+                    <strong data-i18n="benefit6-title">Privacy First</strong>
+                    <span data-i18n="benefit6-desc">Choose who sees your entries - Private, Friends, Groups, or Public.</span>
+                </div>
+                <div class="feature-item">
+                    <strong data-i18n="benefit7-title">Multi-Language</strong>
+                    <span data-i18n="benefit7-desc">Available in English, Spanish, Russian, and Ukrainian.</span>
+                </div>
+                <div class="feature-item">
+                    <strong data-i18n="benefit8-title">Rich Media</strong>
+                    <span data-i18n="benefit8-desc">Add photos to your prayer entries and share your journey visually.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta">
+        <h2 data-i18n="cta-title">Start Your Prayer Journey</h2>
+        <p data-i18n="cta-desc">Join believers worldwide in documenting prayers, sharing testimonies, and growing in faith together.</p>
+        <div class="coming-soon" data-i18n="coming-soon">
+            🚧 App Currently in Development - Stay Tuned!
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Wonderline. <span data-i18n="footer-rights">All rights reserved.</span></p>
+        <p style="margin-top: 10px; font-size: 0.9rem;" data-i18n="footer-tagline">Document Your Prayer Journey, Connected</p>
+    </footer>
+
+    <script>
+        // Translations object
+        const translations = {
+            en: {
+                'tagline': 'Your Prayer Journey',
+                'dev-badge': '🚧 Currently in Development - Coming Soon',
+                'verse': '"For where two or three gather in my name, there am I with them." - Matthew 18:20',
+                'features-title': 'Document Your Prayer Journey',
+                'feature1-title': 'Prayer Diary',
+                'feature1-desc': 'Create and organize prayer requests, answers, and miracles. Track your spiritual journey with a beautiful timeline view, photos, and tags.',
+                'feature2-title': 'Community & Friends',
+                'feature2-desc': 'Connect with believers worldwide. Share prayer requests, see how God is working in others\' lives, and support each other in prayer.',
+                'feature3-title': 'Prayer Groups',
+                'feature3-desc': 'Create or join prayer groups for your church, small group, or family. Share prayers, schedules, and pray together.',
+                'feature4-title': 'Daily Bible Promises',
+                'feature4-desc': 'Receive daily Bible promises for encouragement. Browse promises by category: Faith, Healing, Peace, Strength, and more.',
+                'feature5-title': 'Prayer Schedules',
+                'feature5-desc': 'Set up prayer reminders and schedules. Create custom prayer lists and never forget to pray for what matters most.',
+                'feature6-title': 'Global Prayer Feed',
+                'feature6-desc': 'See prayers from around the world. Filter by location, type, or category. Join a global community of believers.',
+                'why-choose-title': 'Why Choose Wonderline?',
+                'benefit1-title': 'Never Forget',
+                'benefit1-desc': 'Document how God has answered your prayers and celebrate His faithfulness.',
+                'benefit2-title': 'Stay Connected',
+                'benefit2-desc': 'Pray with friends and see how God is working in their lives.',
+                'benefit3-title': 'Get Encouraged',
+                'benefit3-desc': 'Read daily promises and see miracles from around the world.',
+                'benefit4-title': 'Stay Organized',
+                'benefit4-desc': 'Manage prayer lists and schedules in one place.',
+                'benefit5-title': 'Build Community',
+                'benefit5-desc': 'Join groups and pray together with others.',
+                'benefit6-title': 'Privacy First',
+                'benefit6-desc': 'Choose who sees your entries - Private, Friends, Groups, or Public.',
+                'benefit7-title': 'Multi-Language',
+                'benefit7-desc': 'Available in English, Spanish, Russian, and Ukrainian.',
+                'benefit8-title': 'Rich Media',
+                'benefit8-desc': 'Add photos to your prayer entries and share your journey visually.',
+                'cta-title': 'Start Your Prayer Journey',
+                'cta-desc': 'Join believers worldwide in documenting prayers, sharing testimonies, and growing in faith together.',
+                'coming-soon': '🚧 App Currently in Development - Stay Tuned!',
+                'footer-rights': 'All rights reserved.',
+                'footer-tagline': 'Document Your Prayer Journey'
+            },
+            es: {
+                'tagline': 'Tu Viaje de Oración',
+                'dev-badge': '🚧 Actualmente en Desarrollo - Próximamente',
+                'verse': '"Porque donde dos o tres se reúnen en mi nombre, allí estoy yo en medio de ellos." - Mateo 18:20',
+                'features-title': 'Documenta Tu Viaje de Oración',
+                'feature1-title': 'Diario de Oración',
+                'feature1-desc': 'Crea y organiza peticiones de oración, respuestas y milagros. Rastrea tu viaje espiritual con una hermosa vista de línea de tiempo, fotos y etiquetas.',
+                'feature2-title': 'Comunidad y Amigos',
+                'feature2-desc': 'Conéctate con creyentes de todo el mundo. Comparte peticiones de oración, ve cómo Dios está obrando en las vidas de otros y apóyense mutuamente en oración.',
+                'feature3-title': 'Grupos de Oración',
+                'feature3-desc': 'Crea o únete a grupos de oración para tu iglesia, grupo pequeño o familia. Comparte oraciones, horarios y ora juntos.',
+                'feature4-title': 'Promesas Bíblicas Diarias',
+                'feature4-desc': 'Recibe promesas bíblicas diarias para aliento. Explora promesas por categoría: Fe, Sanidad, Paz, Fortaleza y más.',
+                'feature5-title': 'Horarios de Oración',
+                'feature5-desc': 'Configura recordatorios y horarios de oración. Crea listas personalizadas de oración y nunca olvides orar por lo que más importa.',
+                'feature6-title': 'Feed Global de Oración',
+                'feature6-desc': 'Ve oraciones de todo el mundo. Filtra por ubicación, tipo o categoría. Únete a una comunidad global de creyentes.',
+                'why-choose-title': '¿Por Qué Elegir Wonderline?',
+                'benefit1-title': 'Nunca Olvides',
+                'benefit1-desc': 'Documenta cómo Dios ha respondido tus oraciones y celebra Su fidelidad.',
+                'benefit2-title': 'Mantente Conectado',
+                'benefit2-desc': 'Ora con amigos y ve cómo Dios está obrando en sus vidas.',
+                'benefit3-title': 'Recibe Aliento',
+                'benefit3-desc': 'Lee promesas diarias y ve milagros de todo el mundo.',
+                'benefit4-title': 'Mantente Organizado',
+                'benefit4-desc': 'Administra listas y horarios de oración en un solo lugar.',
+                'benefit5-title': 'Construye Comunidad',
+                'benefit5-desc': 'Únete a grupos y ora junto con otros.',
+                'benefit6-title': 'Privacidad Primero',
+                'benefit6-desc': 'Elige quién ve tus entradas - Privado, Amigos, Grupos o Público.',
+                'benefit7-title': 'Multiidioma',
+                'benefit7-desc': 'Disponible en inglés, español, ruso y ucraniano.',
+                'benefit8-title': 'Medios Ricos',
+                'benefit8-desc': 'Añade fotos a tus entradas de oración y comparte tu viaje visualmente.',
+                'cta-title': 'Comienza Tu Viaje de Oración',
+                'cta-desc': 'Únete a creyentes de todo el mundo documentando oraciones, compartiendo testimonios y creciendo en fe juntos.',
+                'coming-soon': '🚧 Aplicación Actualmente en Desarrollo - ¡Mantente Atento!',
+                'footer-rights': 'Todos los derechos reservados.',
+                'footer-tagline': 'Documenta Tu Viaje de Oración'
+            },
+            uk: {
+                'tagline': 'Твій Молитовний Шлях',
+                'dev-badge': '🚧 Зараз у Розробці - Скоро',
+                'verse': '"Бо де зібралися двоє або троє в ім\'я Моє, там Я серед них." - Матвій 18:20',
+                'features-title': 'Документуй Свій Молитовний Шлях',
+                'feature1-title': 'Молитовний Щоденник',
+                'feature1-desc': 'Створюй та організовуй молитовні прохання, відповіді та чуда. Відстежуй свій духовний шлях з красивим переглядом часової шкали, фото та тегами.',
+                'feature2-title': 'Спільнота та Друзі',
+                'feature2-desc': 'З\'єднуйся з віруючими по всьому світу. Ділися молитовними проханнями, бач, як Бог працює в житті інших, та підтримуй один одного в молитві.',
+                'feature3-title': 'Молитовні Групи',
+                'feature3-desc': 'Створюй або приєднуйся до молитовних груп для твоєї церкви, малої групи або сім\'ї. Ділися молитвами, розкладами та молись разом.',
+                'feature4-title': 'Щоденні Біблійні Обітниці',
+                'feature4-desc': 'Отримуй щоденні біблійні обітниці для підбадьорення. Переглядай обітниці за категоріями: Віра, Зцілення, Мир, Сила та інше.',
+                'feature5-title': 'Молитовні Розклади',
+                'feature5-desc': 'Налаштуй нагадування та розклади молитви. Створюй власні списки молитв і ніколи не забувай молитися за найважливіше.',
+                'feature6-title': 'Глобальна Стрічка Молитв',
+                'feature6-desc': 'Бач молитви з усього світу. Фільтруй за місцем, типом або категорією. Приєднуйся до глобальної спільноти віруючих.',
+                'why-choose-title': 'Чому Обрати Wonderline?',
+                'benefit1-title': 'Ніколи Не Забувай',
+                'benefit1-desc': 'Документуй, як Бог відповів на твої молитви та святкуй Його вірність.',
+                'benefit2-title': 'Залишайся На Зв\'язку',
+                'benefit2-desc': 'Молись з друзями та бач, як Бог працює в їх житті.',
+                'benefit3-title': 'Отримуй Підбадьорення',
+                'benefit3-desc': 'Читай щоденні обітниці та бач чуда з усього світу.',
+                'benefit4-title': 'Залишайся Організованим',
+                'benefit4-desc': 'Керуй списками та розкладами молитв в одному місці.',
+                'benefit5-title': 'Будуй Спільноту',
+                'benefit5-desc': 'Приєднуйся до груп та молись разом з іншими.',
+                'benefit6-title': 'Приватність Перш за Все',
+                'benefit6-desc': 'Обирай, хто бачить твої записи - Приватно, Друзі, Групи або Публічно.',
+                'benefit7-title': 'Багатомовність',
+                'benefit7-desc': 'Доступно англійською, іспанською, російською та українською.',
+                'benefit8-title': 'Багаті Медіа',
+                'benefit8-desc': 'Додавай фото до своїх молитовних записів та ділися своїм шляхом візуально.',
+                'cta-title': 'Почни Свій Молитовний Шлях',
+                'cta-desc': 'Приєднуйся до віруючих по всьому світу, документуючи молитви, ділячись свідченнями та зростаючи у вірі разом.',
+                'coming-soon': '🚧 Додаток Зараз у Розробці - Стеж за Оновленнями!',
+                'footer-rights': 'Всі права захищені.',
+                'footer-tagline': 'Документуй Свій Молитовний Шлях'
+            },
+            ru: {
+                'tagline': 'Твой Молитвенный Путь',
+                'dev-badge': '🚧 Сейчас в Разработке - Скоро',
+                'verse': '"Ибо где двое или трое собраны во имя Мое, там Я посреди них." - Матфей 18:20',
+                'features-title': 'Документируй Свой Молитвенный Путь',
+                'feature1-title': 'Молитвенный Дневник',
+                'feature1-desc': 'Создавай и организовывай молитвенные просьбы, ответы и чудеса. Отслеживай свой духовный путь с красивым просмотром временной шкалы, фото и тегами.',
+                'feature2-title': 'Сообщество и Друзья',
+                'feature2-desc': 'Соединяйся с верующими по всему миру. Делись молитвенными просьбами, видь, как Бог действует в жизни других, и поддерживай друг друга в молитве.',
+                'feature3-title': 'Молитвенные Группы',
+                'feature3-desc': 'Создавай или присоединяйся к молитвенным группам для твоей церкви, малой группы или семьи. Делись молитвами, расписаниями и молись вместе.',
+                'feature4-title': 'Ежедневные Библейские Обещания',
+                'feature4-desc': 'Получай ежедневные библейские обещания для ободрения. Просматривай обещания по категориям: Вера, Исцеление, Мир, Сила и другое.',
+                'feature5-title': 'Молитвенные Расписания',
+                'feature5-desc': 'Настрой напоминания и расписания молитвы. Создавай собственные списки молитв и никогда не забывай молиться о самом важном.',
+                'feature6-title': 'Глобальная Лента Молитв',
+                'feature6-desc': 'Видь молитвы со всего мира. Фильтруй по месту, типу или категории. Присоединяйся к глобальному сообществу верующих.',
+                'why-choose-title': 'Почему Выбрать Wonderline?',
+                'benefit1-title': 'Никогда Не Забывай',
+                'benefit1-desc': 'Документируй, как Бог ответил на твои молитвы и празднуй Его верность.',
+                'benefit2-title': 'Оставайся На Связи',
+                'benefit2-desc': 'Молись с друзьями и видь, как Бог действует в их жизни.',
+                'benefit3-title': 'Получай Ободрение',
+                'benefit3-desc': 'Читай ежедневные обещания и видь чудеса со всего мира.',
+                'benefit4-title': 'Оставайся Организованным',
+                'benefit4-desc': 'Управляй списками и расписаниями молитв в одном месте.',
+                'benefit5-title': 'Строй Сообщество',
+                'benefit5-desc': 'Присоединяйся к группам и молись вместе с другими.',
+                'benefit6-title': 'Приватность Прежде Всего',
+                'benefit6-desc': 'Выбирай, кто видит твои записи - Приватно, Друзья, Группы или Публично.',
+                'benefit7-title': 'Многоязычность',
+                'benefit7-desc': 'Доступно на английском, испанском, русском и украинском.',
+                'benefit8-title': 'Богатые Медиа',
+                'benefit8-desc': 'Добавляй фото к своим молитвенным записям и делись своим путем визуально.',
+                'cta-title': 'Начни Свой Молитвенный Путь',
+                'cta-desc': 'Присоединяйся к верующим по всему миру, документируя молитвы, делясь свидетельствами и возрастая в вере вместе.',
+                'coming-soon': '🚧 Приложение Сейчас в Разработке - Следи за Обновлениями!',
+                'footer-rights': 'Все права защищены.',
+                'footer-tagline': 'Документируй Свой Молитвенный Путь'
+            }
+        };
+
+        // Get saved language or default to English
+        let currentLang = localStorage.getItem('wonderline-lang') || 'en';
+
+        // Function to change language
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('wonderline-lang', lang);
+            
+            // Update all elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+
+            // Update HTML lang attribute
+            document.documentElement.lang = lang;
+
+            // Update active button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-lang') === lang) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        // Initialize language on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            changeLanguage(currentLang);
+        });
+
+        // Add click handlers to language buttons
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const lang = btn.getAttribute('data-lang');
+                changeLanguage(lang);
+            });
+        });
+    </script>
+</body>
+</html>
+
